@@ -1,13 +1,14 @@
 {
   "dependencies": {
     "com.google.xr.cardboard": {
-      "version": "file:/Users/aroca/Downloads/cardboard-xr-plugin-1.7.0",
+      "version": "https://github.com/googlevr/cardboard-xr-plugin.git#v1.7.0",
       "depth": 0,
-      "source": "local",
+      "source": "git",
       "dependencies": {
         "com.unity.xr.management": "3.2.9",
         "com.unity.xr.legacyinputhelpers": "2.1.4"
-      }
+      },
+      "hash": "3d41af91480a8fc57eec843f33888cd00e8570f2"
     },
     "com.unity.collab-proxy": {
       "version": "1.7.1",
