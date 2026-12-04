@@ -31,7 +31,8 @@ alrededor de 50 MB cada una.
   `ShipController` (choques y sonido de la nave) y `CameraController` (cámara en la cabina y control con mouse en el
   editor).
 - `TP3/Assets/Nave/`, `TP3/Assets/Rocas/`: modelos de la nave y de los asteroides, hechos en Blender por el grupo.
-- `TP3/Assets/SFX/`: música y efectos de sonido.
+- `TP3/Assets/SFX/`: efectos de sonido. La música de fondo original (de un juego comercial) no está en el repo por derechos
+  de autor; para tener música, agregá un clip y asignalo al `AudioSource` de `TP3/Assets/Nave/Ship.prefab`.
 - `TP3/Assets/Materials/`: materiales y skybox.
 - `TP3/Assets/XR/`, `TP3/Assets/Plugins/Android/`: configuración de XR Plug-in Management y de la build Android.
 - `TP 3.pdf`: informe entregado.
