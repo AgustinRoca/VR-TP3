@@ -5,8 +5,8 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: 2acee852a696d451da86dfdd52079bff
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 9e4504c7e177f6c4bab45be289685c63, type: 2}
