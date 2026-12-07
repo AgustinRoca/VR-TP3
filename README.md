@@ -36,6 +36,8 @@ alrededor de 50 MB cada una.
 - `TP3/Assets/Materials/`: materiales y skybox.
 - `TP3/Assets/XR/`, `TP3/Assets/Plugins/Android/`: configuración de XR Plug-in Management y de la build Android.
 - `TP 3.pdf`: informe entregado.
+- `.github/`: CI que compila los scripts contra las DLL de UnityEngine 2020.3.15f2 de la imagen del editor de
+  [GameCI](https://game.ci), sin abrir Unity (no hace falta licencia). No prueba el juego.
 
 ## Estado
 

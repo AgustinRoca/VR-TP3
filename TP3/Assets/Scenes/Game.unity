@@ -491,7 +491,6 @@ GameObject:
   - component: {fileID: 180503007}
   - component: {fileID: 180503006}
   - component: {fileID: 180503005}
-  - component: {fileID: 180503004}
   m_Layer: 0
   m_Name: Points
   m_TagString: Untagged
@@ -499,18 +498,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &180503004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 180503003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41356cbe0cbef4fc9b64a4d4f3861f35, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!102 &180503005
 TextMesh:
   serializedVersion: 3
@@ -658,7 +645,7 @@ MonoBehaviour:
   textObject: {fileID: 180503003}
   shipLight: {fileID: 179536210}
   instructions: {fileID: 547267683}
-  shipSpeed: 0.04
+  shipSpeed: 2.4
   startingObstaclesPerSecond: 30
   obstaclesPerSecondStep: 10
   generationTimeStep: 3

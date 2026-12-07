@@ -10,7 +10,9 @@ public class ObstaclesGenerator : MonoBehaviour
     public GameObject shipLight;
     public GameObject instructions;
     private TextMesh text;
+    // Unidades por segundo (antes eran 0.04 por cuadro, o sea 2.4 por segundo a 60 cuadros por segundo)
     public float shipSpeed;
+    // Asteroides por tanda; sale una tanda cada generationTimeStep segundos
     public int startingObstaclesPerSecond;
     public int obstaclesPerSecondStep;
     public float generationTimeStep;
@@ -71,11 +73,16 @@ public class ObstaclesGenerator : MonoBehaviour
             if(directionVersor.z < 0.5){
                 directionVersor.z = 0.5F;
             }
+            // Recortar las componentes acorta el vector: se vuelve a llevar a largo 1 para que la velocidad no dependa
+            // de hacia dónde se mira
+            directionVersor = directionVersor.normalized;
             ship.transform.forward = directionVersor;
-            ship.transform.Rotate(0, -180, -Camera.main.transform.rotation.z * 180);
+            // La nave se inclina tanto como la cabeza
+            float headRoll = Mathf.DeltaAngle(0, Camera.main.transform.eulerAngles.z);
+            ship.transform.Rotate(0, -180, -headRoll);
             ship.transform.position = new Vector3(0,0,0);
 
-            Vector3 direction = directionVersor * shipSpeed;
+            Vector3 direction = directionVersor * shipSpeed * Time.deltaTime;
             foreach (Transform obstacle in transform)
             {
                 obstacle.localPosition = obstacle.localPosition - direction;
@@ -93,7 +100,7 @@ public class ObstaclesGenerator : MonoBehaviour
             ship.GetComponent<Rigidbody>().velocity = Vector3.zero;
             ship.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
             timeCrashed += Time.deltaTime;
-            text.text = "Points: " + points + "\nGame over!\nRestarting in " + ((int) (resetTime - timeCrashed)) + " seconds";
+            text.text = "Points: " + points + "\nGame over!\nRestarting in " + Mathf.CeilToInt(resetTime - timeCrashed) + " seconds";
         } else {
             restart();
         }

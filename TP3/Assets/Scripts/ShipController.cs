@@ -16,13 +16,11 @@ public class ShipController : MonoBehaviour
         lostAudioSource.Stop();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void OnCollisionEnter(Collision collision){
+        // Un choque puede tocar varios asteroides: el sonido se programa sólo con el primero
+        if(crashed){
+            return;
+        }
         crashed = true;
         double crashDuration = (double)crashAudioSource.clip.samples / crashAudioSource.clip.frequency;
         double startTime = AudioSettings.dspTime;
